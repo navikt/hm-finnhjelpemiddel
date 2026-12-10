@@ -40,7 +40,7 @@
   },
   "devDependencies": {
     "@next/eslint-plugin-next": "16.3.8",
-    "@trivago/prettier-plugin-sort-imports": "^6.0.2",
+    "@trivago/prettier-plugin-sort-imports": "^6.1.2",
     "@types/deep-equal": "^1.0.4",
     "@types/node": "26.6.2",
     "@types/react": "19.3.0",
