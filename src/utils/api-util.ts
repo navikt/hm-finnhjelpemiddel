@@ -198,13 +198,16 @@ export const makeSearchTermQuery = ({
   seriesId,
   includeNegativeIsoCategories,
   iso22Enabled = false,
+  isoCodePrefix,
 }: {
   searchTerm: string
   agreementId?: string
   seriesId?: string
   includeNegativeIsoCategories?: boolean
   iso22Enabled?: boolean
+  isoCodePrefix?: string
 }) => {
+  const isoCategoryField = iso22Enabled ? 'isoCategory22' : 'isoCategory'
   const commonBoosting = {
     negative: {
       bool: {
@@ -315,6 +318,24 @@ export const makeSearchTermQuery = ({
           ...negativeBoostSparePartsAndAccessories,
         },
       },
+      ...(isoCodePrefix
+        ? [
+            {
+              // Nøstet boosting fordi én boosting-spørring bare kan ha én negative-regel
+              boosting: {
+                positive: {
+                  boosting: {
+                    positive: {
+                      prefix: { [isoCategoryField]: isoCodePrefix },
+                    },
+                    ...negativeBoostInactiveProducts,
+                  },
+                },
+                ...negativeBoostSparePartsAndAccessories,
+              },
+            },
+          ]
+        : []),
     ],
   }
 
@@ -344,7 +365,6 @@ export const makeSearchTermQuery = ({
   // Decide if we apply negative iso categories. Default: apply when NOT on agreement page
   const applyNegativeIsoCategories =
     includeNegativeIsoCategories !== undefined ? includeNegativeIsoCategories : !agreementId
-  const isoCategoryField = iso22Enabled ? 'isoCategory22' : 'isoCategory'
 
   return {
     must: mustAlternatives(),
@@ -392,7 +412,10 @@ export const fetchProducts = ({
 }: FetchProps): Promise<FetchProductsWithFilters> => {
   const { searchTerm, isoCode, sortOrder, filters } = searchData
   const sortOrderOpenSearch = sortOrder ? sortOptionsOpenSearch[sortOrder] : sortOptionsOpenSearch['Best_soketreff']
-  const searchTermQuery = makeSearchTermQuery({ searchTerm, seriesId, iso22Enabled })
+  // Seks siffer kan være HMS-nummer, leverandørens artikkelnummer eller nivå 3 ISO-kode
+  const isoCodePrefix = /^\d{6}$/.test(searchTerm) ? searchTerm : undefined
+  const isoCategoryField = iso22Enabled ? 'isoCategory22' : 'isoCategory'
+  const searchTermQuery = makeSearchTermQuery({ searchTerm, seriesId, iso22Enabled, isoCodePrefix })
 
   const {
     setebreddeMinCM,
@@ -466,7 +489,7 @@ export const fetchProducts = ({
   if (isoCode) {
     queryFilters.push({
       match_bool_prefix: {
-        [iso22Enabled ? 'isoCategory22' : 'isoCategory']: isoCode,
+        [isoCategoryField]: isoCode,
       },
     })
   }
@@ -490,6 +513,7 @@ export const fetchProducts = ({
               },
             },
           },
+          ...(isoCodePrefix ? [{ prefix: { [isoCategoryField]: isoCodePrefix } }] : []),
         ],
       },
     })
