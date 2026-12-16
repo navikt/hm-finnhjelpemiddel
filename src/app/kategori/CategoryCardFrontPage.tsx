@@ -17,7 +17,7 @@ type Props = {
 
 export const CategoryCardFrontPage = ({ title, link, icon }: Props) => {
   return (
-    <LinkCard arrow={true} className={styles.container}>
+    <LinkCard size="small" arrow={true} className={styles.container}>
       {icon && <LinkCard.Icon>{icon}</LinkCard.Icon>}
       <LinkCard.Title style={{ textWrap: 'balance' }}>
         <LinkCard.Anchor asChild>
