@@ -321,12 +321,16 @@ export const makeSearchTermQuery = ({
       ...(isoCodePrefix
         ? [
             {
+              // Nøstet boosting fordi én boosting-spørring bare kan ha én negative-regel
               boosting: {
                 positive: {
-                  prefix: { [isoCategoryField]: isoCodePrefix },
+                  boosting: {
+                    positive: {
+                      prefix: { [isoCategoryField]: isoCodePrefix },
+                    },
+                    ...negativeBoostInactiveProducts,
+                  },
                 },
-                ...commonBoosting,
-                ...negativeBoostInactiveProducts,
                 ...negativeBoostSparePartsAndAccessories,
               },
             },
