@@ -9,7 +9,6 @@ import {
   Description,
   ISOCategory,
 } from '@/app/produkt/[id]/productInfo/GeneralProductInformation'
-import { WorksWith } from '@/app/produkt/[id]/productInfo/WorksWith'
 import { ImageCarousel } from '@/app/produkt/imageCarousel/ImageCarousel'
 
 import React, { useEffect, useState } from 'react'
@@ -36,7 +35,6 @@ export const ProductInfo = ({
   hmsartnr?: string
   compatibleWithProducts?: ProductVariant[]
 }) => {
-  const worksWithSeriesIds = product.attributes.worksWith?.seriesIds
   const searchParams = useSearchParams()
   const searchTerm = searchParams.get('term')
   const normalizedSearchTerm = searchTerm?.toLocaleLowerCase()
@@ -102,7 +100,6 @@ export const ProductInfo = ({
             {displayedAgreements.length > 0 && <Tabs.Tab value={'agreement'} label={'Avtale'} />}
             <Tabs.Tab value={'docs'} label={'Dokumenter'} />
             <Tabs.Tab value={'video'} label={'Videoer'} />
-            {worksWithSeriesIds && <Tabs.Tab value={'works'} label={'Virker sammen med'} />}
           </Tabs.List>
           <Tabs.Panel value={'info'} className={styles.tabPanel}>
             <InfoTab product={product} hmsartnr={hmsartnr} />
@@ -118,11 +115,6 @@ export const ProductInfo = ({
           <Tabs.Panel value={'video'} className={styles.tabPanel}>
             <Videos videos={product.videos} />
           </Tabs.Panel>
-          {worksWithSeriesIds && (
-            <Tabs.Panel value={'works'} className={styles.tabPanel}>
-              <WorksWith worksWithSeriesIds={worksWithSeriesIds} />
-            </Tabs.Panel>
-          )}
         </Tabs>
       </VStack>
     </HGrid>

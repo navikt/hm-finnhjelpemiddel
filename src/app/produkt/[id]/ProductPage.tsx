@@ -9,6 +9,7 @@ import { Product } from '@/utils/product-util'
 import { TechLabelDTO } from '@/utils/techlabel-util'
 
 import CompareMenu from '@/components/layout/CompareMenu'
+import { WorksWith } from './productInfo/WorksWith'
 
 export const ProductPage = async ({
   product,
@@ -22,6 +23,7 @@ export const ProductPage = async ({
   techLabels22: TechLabelDTO[]
 }) => {
   const compatibleWithProducts = await fetchCompatibleProducts(product.id)
+  const worksWithSeriesIds = product.attributes.worksWith?.seriesIds
 
   return (
     <VStack
@@ -32,6 +34,7 @@ export const ProductPage = async ({
       maxWidth={'1200px'}
     >
       <ProductInfo product={product} hmsartnr={hmsartnr} compatibleWithProducts={compatibleWithProducts} />
+      <WorksWith worksWithSeriesIds={worksWithSeriesIds} />
       <VariantTable product={product} techLabels={techLabels} techLabels22={techLabels22} />
       <VStack gap={'space-24'} style={{ gridArea: 'box2' }} paddingInline={'space-32'}>
         {product.agreements.length > 0 && <OtherProductsOnPosts product={product} />}

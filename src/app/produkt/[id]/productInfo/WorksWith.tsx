@@ -1,3 +1,4 @@
+'use client'
 import { ProductCardWorksWith } from '@/app/produkt/[id]/ProductCardWorksWith'
 
 import { useEffect, useMemo, useState } from 'react'
@@ -5,7 +6,7 @@ import { useEffect, useMemo, useState } from 'react'
 import useSWRImmutable from 'swr/immutable'
 
 import { ChevronDownIcon } from '@navikt/aksel-icons'
-import { BodyShort, Button, Chips, ReadMore, VStack } from '@navikt/ds-react'
+import { BodyShort, Button, Chips, ExpansionCard, HGrid, VStack } from '@navikt/ds-react'
 
 import { FetchSeriesResponse, fetchWorkWithProducts } from '@/utils/api-util'
 import { Product } from '@/utils/product-util'
@@ -26,17 +27,26 @@ export const WorksWith = ({ worksWithSeriesIds }: Props) => {
   return (
     worksWithProducts &&
     worksWithProducts.length > 0 && (
-      <VStack gap={'space-16'}>
-        <ReadMore variant="moderate" header="Hva betyr dette?" size="small">
-          Hjelpemiddelet virker sammen med disse opplistede hjelpemidlene som leverandører og fageksperter har satt
-          sammen.
-          <br />
-          <br />
-          Man trenger ikke å velge alle hjelpemidler fra lista. Det kan være flere alternativer av samme type, der man
-          kun trenger å velge én.
-        </ReadMore>
-        <WorksWithSection products={worksWithProducts} />
-      </VStack>
+      <ExpansionCard aria-label="Virker sammen med">
+        <ExpansionCard.Header>
+          <ExpansionCard.Title>
+            Virker sammen med
+          </ExpansionCard.Title>
+        </ExpansionCard.Header>
+        <ExpansionCard.Content>
+          <VStack gap={'space-16'}>
+            <BodyShort size="small">
+              Hjelpemiddelet virker sammen med disse opplistede hjelpemidlene som leverandører og fageksperter har satt
+              sammen.
+            </BodyShort>
+            <BodyShort size="small">
+              Man trenger ikke å velge alle hjelpemidler fra lista. Det kan være flere alternativer av samme type, der
+              man kun trenger å velge én.
+            </BodyShort>
+            <WorksWithSection products={worksWithProducts} />
+          </VStack>
+        </ExpansionCard.Content>
+      </ExpansionCard>
     )
   )
 }
@@ -122,9 +132,11 @@ const WorksWithSection = ({ products }: { products: Product[] }) => {
         selectedTypes={selectedComponentTypes}
         onToggle={handleComponentTypeToggle}
       />
-      {displayedProducts.map((workWithProduct: Product) => (
-        <ProductCardWorksWith key={workWithProduct.id} product={workWithProduct} />
-      ))}
+      <HGrid gap={'space-16'} columns={3}> 
+        {displayedProducts.map((workWithProduct: Product) => (
+          <ProductCardWorksWith key={workWithProduct.id} product={workWithProduct} />
+        ))}
+      </HGrid>
       {filteredProducts.length === 0 && <p>Ingen produkter matcher valgt filter.</p>}
       {hasMoreProducts && (
         <Button

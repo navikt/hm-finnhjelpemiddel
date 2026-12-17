@@ -13,8 +13,7 @@ export const ProductCardWorksWith = ({ product }: { product: Product }) => {
   const linkToProduct = `/produkt/${product.id}?term=${hmsArtNr || ''}`
 
   return (
-    <Box className={styles.container}>
-      <HStack gap="space-12" align="start" wrap={false}>
+      <HStack gap="space-12" width="24rem" align="start" wrap={false}>
         <Box className={styles.imageWrapper}>
           <ProductImage src={product.photos.at(0)?.uri} productTitle={product.title} />
         </Box>
@@ -55,6 +54,5 @@ export const ProductCardWorksWith = ({ product }: { product: Product }) => {
           </Box>
         </VStack>
       </HStack>
-    </Box>
   )
 }
