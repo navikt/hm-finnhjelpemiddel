@@ -10,8 +10,8 @@
   },
   "dependencies": {
     "@axe-core/react": "^4.14.1",
-    "@grafana/faro-web-sdk": "^2.16.0",
-    "@grafana/faro-web-tracing": "^2.16.0",
+    "@grafana/faro-web-sdk": "^2.18.0",
+    "@grafana/faro-web-tracing": "^2.18.0",
     "@navikt/aksel-icons": "^8.24.0",
     "@navikt/ds-css": "^8.24.0",
     "@navikt/ds-react": "^8.24.0",
